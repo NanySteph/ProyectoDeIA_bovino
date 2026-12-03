@@ -1,0 +1,24 @@
+{
+  "Regresión Lineal": {
+    "MSE": 244.62092272007584,
+    "RMSE": 15.640361975353251,
+    "MAE": 12.38659906807328,
+    "R2": 0.8748240873619738,
+    "RMSE_CV": 16.646049166721685
+  },
+  "Árbol de Decisión": {
+    "MSE": 960.7831296142978,
+    "RMSE": 30.996501893186235,
+    "MAE": 25.424258714842967,
+    "R2": 0.5083539716906704,
+    "RMSE_CV": 29.772888963802227
+  },
+  "seleccionado": "Regresión Lineal",
+  "params_arbol": {
+    "modelo__max_depth": 6,
+    "modelo__min_samples_leaf": 20
+  },
+  "n_limpio": 989,
+  "n_train": 791,
+  "n_test": 198
+}
