@@ -42,12 +42,21 @@ h1, h2, h3 {{ color: #3b2a1a !important; }}
   background:#2b2b2b !important; color:#fff !important; border-radius:999px !important;
   font-size:1.1rem !important; padding:.6rem 1.4rem !important; width:100%; border:none !important; }}
 [data-testid="stFormSubmitButton"] button:hover {{ background:#e07a73 !important; }}
+.resultado, .resultado * {{ color:#2b2b2b !important; }}
 .resultado {{ text-align:center; background:linear-gradient(135deg,#fff4e6,#fde2df);
   border:3px solid #2b2b2b; border-radius:20px; padding:1.4rem; margin-top:1rem; }}
 .resultado .kg {{ font-size:3.4rem; font-weight:800; color:#2b2b2b; line-height:1.1; }}
 .resultado .rango {{ color:#6b5a48; font-size:1.05rem; }}
-.chips span {{ display:inline-block; background:#f1ebe1; border-radius:10px; padding:.3rem .7rem;
+.chips span {{ display:inline-block; background:#f1ebe1; color:#2b2b2b !important; border-radius:10px; padding:.3rem .7rem;
   margin:.2rem; font-size:.85rem; }}
+.aviso {{ border-radius:14px; padding:.9rem 1.1rem; margin-top:.8rem; color:#2b2b2b !important;
+  border:2px solid #2b2b2b; font-size:1rem; }}
+.aviso b {{ color:#2b2b2b !important; }}
+.aviso.san {{ background:#fff3cd; }}
+.aviso.ali {{ background:#e3f2e1; }}
+.pie, .pie * {{ color:#6b5a48 !important; font-size:.85rem; text-align:center; margin-top:1.2rem; }}
+.hero p {{ color:#6b5a48 !important; }}
+.stApp, .stApp p, .stApp span, .stApp label {{ color-scheme: light; }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -109,12 +118,13 @@ if enviar:
     </div>""", unsafe_allow_html=True)
     if san == "Irregular":
         p2 = float(modelo.predict(x.assign(Control_Sanitario=1))[0])
-        st.warning(f"💉 Con control sanitario estricto podría llegar a **{p2:.0f} kg** "
-                   f"(+{p2 - p:.0f} kg).")
+        st.markdown(f'<div class="aviso san">💉 Con control sanitario estricto podría llegar a '
+                    f'<b>{p2:.0f} kg</b> (+{p2 - p:.0f} kg).</div>', unsafe_allow_html=True)
     if alim < 3:
         p3 = float(modelo.predict(x.assign(Sistema_Alimentacion=3))[0])
-        st.info(f"🥣 Con pasto mejorado + concentrado se estimarían **{p3:.0f} kg** "
-                f"(+{p3 - p:.0f} kg).")
+        st.markdown(f'<div class="aviso ali">🥣 Con pasto mejorado + concentrado se estimarían '
+                    f'<b>{p3:.0f} kg</b> (+{p3 - p:.0f} kg).</div>', unsafe_allow_html=True)
 
-st.caption("Proyecto de Inteligencia Artificial · UNAH Campus Comayagua · "
-           "Modelo entrenado con datos simulados calibrados con parámetros zootécnicos.")
+st.markdown('<div class="pie">Proyecto de Inteligencia Artificial · UNAH Campus Comayagua · '
+            'Modelo entrenado con datos simulados calibrados con parámetros zootécnicos.</div>',
+            unsafe_allow_html=True)
