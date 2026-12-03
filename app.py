@@ -26,6 +26,11 @@ st.markdown(f"""
   margin-top: 2rem; box-shadow: 0 10px 35px rgba(0,0,0,.25); border: 3px solid #2b2b2b;
 }}
 h1, h2, h3 {{ color: #3b2a1a !important; }}
+.block-container label, .block-container label p, [data-testid="stWidgetLabel"] p,
+[data-testid="stMarkdownContainer"] p, .stRadio div[role="radiogroup"] p,
+[data-testid="stTickBarMin"], [data-testid="stTickBarMax"] {{ color: #2b2b2b !important; }}
+.stSelectbox div[data-baseweb="select"] > div, .stNumberInput input {{
+  background:#ffffff !important; color:#2b2b2b !important; }}
 .hero {{ text-align:center; margin-bottom: .5rem; }}
 .hero .emoji {{ font-size: 4rem; line-height: 1; }}
 .hero h1 {{ margin: .2rem 0 0; font-size: 2.3rem; }}
